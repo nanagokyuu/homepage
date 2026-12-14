@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3fa">
+  <meta name="description" content="Nanagokyuu 的个人主页：开源软件、逆向优化、音乐、音游与日常兴趣。">
+  <link rel="canonical" href="https://nanagokyuu.lyraster.com/">
+  <link rel="shortcut icon" href="/favicon.ico?v=20261212-703f50">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261212-703f50">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=20261212-c155a1">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261212-9049a4">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png?v=20261212-1eecf2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png?v=20261212-1a9e64">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261212-17eba8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nanagokyuu · Personal Space">
+  <meta property="og:description" content="Nanagokyuu 的个人主页：开源软件、逆向优化、音乐、音游与日常兴趣。">
+  <meta property="og:url" content="https://nanagokyuu.lyraster.com/">
+  <meta property="og:image" content="https://nanagokyuu.lyraster.com/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Nanagokyuu · Personal Space</title>
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var isLyr = location.hostname === 'lyraster.com' || location.hostname.slice(-13) === '.lyraster.com';
+        var clearT = function () {
+          try { localStorage.removeItem('lyraster-theme'); } catch (e) {}
+          document.cookie = 'lyraster-theme=; path=/; max-age=0; SameSite=Lax';
+          if (isLyr) document.cookie = 'lyraster-theme=; domain=.lyraster.com; path=/; max-age=0; SameSite=Lax';
+        };
+        var tck = document.cookie.match(/(?:^|; )lyraster-theme=([^;]*)/);
+        var rawT = (tck && decodeURIComponent(tck[1])) || (!isLyr ? localStorage.getItem('lyraster-theme') : '') || '';
+        var t = sys;
+        if (rawT) {
+          var tp = rawT.split(':');
+          if (tp.length === 2 && (tp[0] === 'dark' || tp[0] === 'light') && tp[1] === sys && tp[0] !== sys) {
+            t = tp[0];
+          } else {
+            clearT();
+          }
+        } else if (isLyr) {
+          try { localStorage.removeItem('lyraster-theme'); } catch (e) {}
+        }
+        root.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0d0b15' : '#f6f3fa');
+        var norm = function (v) {
+          if (!v) return null;
+          v = String(v).trim().toLowerCase();
+          if (v.indexOf('ja') === 0) return 'ja';
+          if (v.indexOf('zh') === 0) return 'zh';
+          if (v.indexOf('en') === 0) return 'en';
+          return null;
+        };
+        var urlLang = norm(new URLSearchParams(location.search).get('lang'));
+        var ck = document.cookie.match(/(?:^|; )lyraster-lang=([^;]*)/);
+        var savedLang = urlLang || norm(ck && decodeURIComponent(ck[1])) || norm(localStorage.getItem('lyraster-lang'));
+        if (!savedLang) {
+          var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+          for (var i = 0; i < list.length; i++) {
+            savedLang = norm(list[i]);
+            if (savedLang) break;
+          }
+          if (!savedLang) savedLang = 'en';
+        }
+        root.setAttribute('data-lang', savedLang);
+        root.setAttribute('lang', savedLang === 'zh' ? 'zh-CN' : savedLang);
+        if (savedLang !== 'zh') root.setAttribute('data-i18n-pending', '1');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261212-3b2a8e">
+  <link rel="modulepreload" href="script.js?v=20261212-62edbd">
+  <link rel="modulepreload" href="i18n.js?v=20261212-5c25ba">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/570/main/result.css" referrerpolicy="no-referrer">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap">
+  </noscript>
+</head>
+<body>
+  <div class="dusk-glow glow-a" aria-hidden="true"></div>
+  <div class="dusk-glow glow-b" aria-hidden="true"></div>
+
+  <!-- Pixel-Stepped 45° Optical Diamond Reticle Cursor (Sibling to lyraster.com, Zero Text) -->
+  <div class="opt-cursor" id="opt-cursor" aria-hidden="true">
+    <svg class="oc-svg" viewBox="-28 -28 56 56" width="56" height="56" shape-rendering="crispEdges" focusable="false">
+      <g class="oc-frame">
+        <!-- True 2px-stepped pixel diamond outline -->
+        <rect x="-1" y="-11" width="2" height="2"/>
+        <rect x="-3" y="-9" width="2" height="2"/><rect x="1" y="-9" width="2" height="2"/>
+        <rect x="-5" y="-7" width="2" height="2"/><rect x="3" y="-7" width="2" height="2"/>
+        <rect x="-7" y="-5" width="2" height="2"/><rect x="5" y="-5" width="2" height="2"/>
+        <rect x="-9" y="-3" width="2" height="2"/><rect x="7" y="-3" width="2" height="2"/>
+        <rect x="-11" y="-1" width="2" height="2"/><rect x="9" y="-1" width="2" height="2"/>
+        <rect x="-9" y="1" width="2" height="2"/><rect x="7" y="1" width="2" height="2"/>
+        <rect x="-7" y="3" width="2" height="2"/><rect x="5" y="3" width="2" height="2"/>
+        <rect x="-5" y="5" width="2" height="2"/><rect x="3" y="5" width="2" height="2"/>
+        <rect x="-3" y="7" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/>
+        <rect x="-1" y="9" width="2" height="2"/>
+      </g>
+      <g class="oc-ticks">
+        <rect x="-1" y="-23" width="2" height="6"/>
+        <rect x="-1" y="17" width="2" height="6"/>
+        <rect x="-23" y="-1" width="6" height="2"/>
+        <rect x="17" y="-1" width="6" height="2"/>
+      </g>
+      <rect class="oc-core" x="-1" y="-1" width="2" height="2"/>
+    </svg>
+  </div>
+
+  <!-- Living Adaptive Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="回到首页" data-i18n-attr="aria-label:a11y.home">
+        <span class="brand-avatar-ring">
+          <img class="brand-avatar" src="assets/nanagokyuu-avatar.jpg" alt="" width="28" height="28">
+        </span>
+        <span class="brand-name">Nanagokyuu</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航" data-i18n-attr="aria-label:a11y.nav">
+        <a href="#about"><em>I</em><span data-i18n="nav.about">关于</span></a>
+        <a href="#interests"><em>II</em><span data-i18n="nav.interests">兴趣</span></a>
+        <a href="#projects"><em>III</em><span data-i18n="nav.projects">项目</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-telemetry" aria-hidden="true">
+          <i class="tele-pulse"></i>
+          <span class="tele-label">Online</span>
+          <time id="local-clock" class="tnum">UTC+8 00:00:00</time>
+        </div>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="切换语言" data-i18n-attr="aria-label:a11y.lang">
+            <span class="lang-code" id="lang-code">ZH</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-dropdown" id="lang-dropdown" role="menu" aria-label="Language">
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang-opt="zh"><span>简体中文</span><span class="lang-tag">ZH</span></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang-opt="en"><span>English</span><span class="lang-tag">EN</span></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang-opt="ja"><span>日本語</span><span class="lang-tag">JA</span></button>
+          </div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色主题" data-i18n-attr="title:a11y.theme_title">
+          <span aria-hidden="true">☾</span>
+        </button>
+        <a class="pill-btn" href="#connect">Contact <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <i class="header-progress" id="header-progress" aria-hidden="true"></i>
+  </header>
+
+  <main id="top">
+    <!-- 100svh Editorial Personal Hero -->
+    <section class="hero" id="hero">
+      <div class="shell hero-main">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-diamond" aria-hidden="true">◆</span>
+            <span>HANASAKI SHION</span>
+            <span class="eyebrow-sep" aria-hidden="true"></span>
+            <span>PERSONAL ROOM</span>
+          </p>
+          <h1 class="display">
+            <span class="hero-prefix" data-i18n="hero.prefix">这里是</span>
+            <em class="split">Nanagokyuu</em>
+          </h1>
+          <p class="hero-lede" data-i18n="hero.lede">
+            一个普通的计科学生，打音游的，偶尔写点有趣的开源软件，喜欢哥特洛丽塔风格。
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#about">
+              <span>Enter</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="u-link" href="https://github.com/Nanagokyuu" target="_blank" rel="noreferrer">
+              <span>GitHub</span><i aria-hidden="true">↗</i>
+            </a>
+            <a class="u-link is-sub" href="https://lyraster.com/" target="_blank" rel="noreferrer">
+              <span>Lyraster</span><i aria-hidden="true">↗</i>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-plate">
+          <div class="hero-frame" id="hero-frame">
+            <picture>
+              <source srcset="assets/hero.webp" type="image/webp">
+              <img src="assets/hero.png" alt="淡紫色的创作空间插画" data-i18n-attr="alt:a11y.hero_alt" width="1672" height="941" decoding="async" fetchpriority="high">
+            </picture>
+          </div>
+          <figcaption class="plate-caption">
+            <span><b>Fig. 00</b> Dusk Workspace · code · music · game</span>
+            <span>CURRENTLY · Idle away one’s time</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 4-Column Hairline Personal Ephemeris Strip -->
+      <div class="shell hero-ephemeris">
+        <dl class="profile-strip">
+          <div>
+            <dt>01 / ALIAS</dt>
+            <dd>花咲紫苑</dd>
+            <dd class="ps-sub">Hanasaki Shion</dd>
+          </div>
+          <div>
+            <dt>02 / LANGUAGES</dt>
+            <dd>CN / JP / EN</dd>
+            <dd class="ps-sub">Trilingual Space</dd>
+          </div>
+          <div>
+            <dt>03 / SOUND</dt>
+            <dd>Drum’n’Bass</dd>
+            <dd class="ps-sub">Liquid Funk · Physical CDs</dd>
+          </div>
+          <div>
+            <dt>04 / RHYTHM</dt>
+            <dd>Arcaea · In Falsus</dd>
+            <dd class="ps-sub">PTT 13.00+ · PC Rhythm</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- I / ABOUT (12-Column Editorial Monograph) -->
+    <section class="section shell" id="about">
+      <header class="sec-head">
+        <p class="sec-num">I</p>
+        <div class="sec-title-col">
+          <div class="section-index reveal" data-i18n="about.index">01 · ABOUT / 简介</div>
+          <h2 class="sec-h2 reveal" data-i18n="about.heading">有关我的一部分</h2>
+        </div>
+        <div class="sec-dek reveal">
+          <p class="about-kicker">NANANANANANANANA</p>
+        </div>
+      </header>
+
+      <div class="about-spread">
+        <div class="about-col-main">
+          <p class="about-p reveal" data-i18n="about.p1">
+            成分复杂，什么都沾点，买过同人志，买过CD，买过Mac，买过Xbox，组装过电脑，玩过AI，写过程序，画过画，没事的时候也会打打音游。
+          </p>
+          <p class="about-p reveal" data-i18n="about.p2">
+            经常发一些自己感兴趣的东西，虽然没什么热度，但是很满足，这就够了。
+          </p>
+          <p class="about-p reveal" data-i18n="about.p3">
+            虽然比较像二次元，但更多是混同人插画圈子的，对于新番并不是很感兴趣。
+          </p>
+        </div>
+        <aside class="about-col-quote reveal">
+          <blockquote class="motto-quote">
+            <span class="mq-mark" aria-hidden="true">“</span>
+            <p class="mq-text">Powered by<br><em>Enthusiasm.</em></p>
+            <footer class="mq-sub">NANAGOKYUU · PERSONAL NOTE</footer>
+          </blockquote>
+        </aside>
+      </div>
+    </section>
+
+    <!-- II / INTERESTS (Scroll-Expanding Deep-Violet Nocturnal Chamber) -->
+    <section class="chamber-band" id="interests">
+      <div class="nocturnal-chamber" id="interests-chamber">
+        <div class="shell chamber-inner">
+          <header class="sec-head">
+            <p class="sec-num">II</p>
+            <div class="sec-title-col">
+              <div class="section-index reveal" data-i18n="interests.index">02 · INTERESTS / 兴趣</div>
+              <h2 class="split">Hardware, sound,<br><em>and rhythm lanes.</em></h2>
+            </div>
+            <p class="sec-dek reveal" data-i18n="interests.note">
+              不算很专业的发烧友，大多是凭着兴致一路折腾下来的日常偏好。
+            </p>
+          </header>
+
+          <div class="interest-ledger">
+            <!-- A / 01 DIY & Hardware (2px-grid pixel CPU die & pins) -->
+            <article class="interest-col reveal">
+              <div class="ic-head">
+                <span class="ic-code">A / 01</span>
+                <svg class="ic-motif ic-px" viewBox="0 0 36 14" width="72" height="28" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Left/right bus traces -->
+                  <rect x="0" y="6" width="9" height="2"/>
+                  <rect x="27" y="6" width="9" height="2"/>
+                  <!-- Top/bottom pins -->
+                  <rect x="14" y="0" width="2" height="2"/><rect x="20" y="0" width="2" height="2"/>
+                  <rect x="14" y="12" width="2" height="2"/><rect x="20" y="12" width="2" height="2"/>
+                  <!-- CPU package outline -->
+                  <rect x="11" y="2" width="14" height="2"/>
+                  <rect x="11" y="10" width="14" height="2"/>
+                  <rect x="11" y="4" width="2" height="6"/>
+                  <rect x="23" y="4" width="2" height="6"/>
+                  <!-- Glowing core dot -->
+                  <rect x="17" y="6" width="2" height="2" class="px-accent"/>
+                </svg>
+              </div>
+              <h3 data-i18n="interests.1.title">DIY &amp; 硬件</h3>
+              <p class="ic-desc" data-i18n="interests.1.desc">
+                挺喜欢折腾组装机的，经常搭配出一些头重脚轻吕布骑狗的配置，实用性不重要，好玩才是最关键的，毕竟最优解千篇一律，但不均衡的才是百花齐放对吧。
+              </p>
+              <p class="ic-tags">PC build · macOS · tinkering</p>
+            </article>
+
+            <!-- B / 02 Music Taste (2px-grid pixel CD disc + stepped VFD EQ bars) -->
+            <article class="interest-col reveal">
+              <div class="ic-head">
+                <span class="ic-code">B / 02</span>
+                <svg class="ic-motif ic-px ic-eq" viewBox="0 0 36 14" width="72" height="28" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Pixel CD disc -->
+                  <rect x="4" y="1" width="6" height="2"/>
+                  <rect x="2" y="3" width="2" height="2"/><rect x="10" y="3" width="2" height="2"/>
+                  <rect x="1" y="5" width="2" height="4"/><rect x="11" y="5" width="2" height="4"/>
+                  <rect x="2" y="9" width="2" height="2"/><rect x="10" y="9" width="2" height="2"/>
+                  <rect x="4" y="11" width="6" height="2"/>
+                  <rect x="6" y="6" width="2" height="2" class="px-accent"/>
+                  <!-- VFD stepped pixel EQ bars -->
+                  <rect class="eq-b eq-1" x="17" y="6" width="2" height="6"/>
+                  <rect class="eq-b eq-2 px-accent" x="20" y="2" width="2" height="10"/>
+                  <rect class="eq-b eq-3" x="23" y="4" width="2" height="8"/>
+                  <rect class="eq-b eq-4" x="26" y="1" width="2" height="11"/>
+                  <rect class="eq-b eq-5 px-accent" x="29" y="5" width="2" height="7"/>
+                  <rect class="eq-b eq-6" x="32" y="8" width="2" height="4"/>
+                </svg>
+              </div>
+              <h3 data-i18n="interests.2.title">音乐喜好</h3>
+              <p class="ic-desc" data-i18n="interests.2.desc">
+                喜欢 Drum'n'Bass，主要是 Liquid Funk、Neurofunk 之类的，当然其他的也不排斥，还是相当杂食的，不是很经常听，也不是很喜欢流媒体的订阅制，一般都是自己买实体专或数字专，尤其是 CD 拿在手上的感觉确实是数字版比不了的。
+              </p>
+              <p class="ic-tags">Drum’n’Bass · Liquid Funk · Physical CDs</p>
+            </article>
+
+            <!-- C / 03 Games & Downtime (2px-grid pixel rhythm judgment bar & diamond notes) -->
+            <article class="interest-col reveal">
+              <div class="ic-head">
+                <span class="ic-code">C / 03</span>
+                <svg class="ic-motif ic-px" viewBox="0 0 36 14" width="72" height="28" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Four pixel rhythm lane ticks -->
+                  <rect x="4" y="1" width="2" height="8" opacity="0.45"/>
+                  <rect x="13" y="1" width="2" height="8" opacity="0.45"/>
+                  <rect x="22" y="1" width="2" height="8" opacity="0.45"/>
+                  <rect x="31" y="1" width="2" height="8" opacity="0.45"/>
+                  <!-- Stepped pixel notes -->
+                  <rect x="3" y="4" width="4" height="2"/>
+                  <rect x="12" y="7" width="4" height="2" class="px-accent"/>
+                  <rect x="21" y="2" width="4" height="2"/>
+                  <rect x="30" y="6" width="4" height="2"/>
+                  <!-- Judgment line -->
+                  <rect x="0" y="11" width="36" height="2" class="px-accent"/>
+                </svg>
+              </div>
+              <h3 data-i18n="interests.3.title">日常娱乐</h3>
+              <p class="ic-desc" data-i18n="interests.3.desc">
+                是个打音游的，移动端主要玩 Arcaea（PTT 13.00+），PC 端主要玩 In Falsus；其他游戏也有涉猎，算是什么都玩点，但并不是很喜欢抽卡类型的游戏，就像我不喜欢流媒体订阅制一样。
+              </p>
+              <p class="ic-tags">Arcaea · In Falsus · Galgame · Forza Horizon</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- III / SELECTED WORK (Zero-Card 1px Architectural Project Ledger) -->
+    <section class="section shell" id="projects">
+      <header class="sec-head">
+        <p class="sec-num">III</p>
+        <div class="sec-title-col">
+          <div class="section-index reveal" data-i18n="projects.index">03 · SELECTED WORK / 作品与折腾</div>
+          <h2 class="sec-h2 reveal" data-i18n="projects.heading">一些自己觉得还可以的小项目</h2>
+        </div>
+        <p class="sec-dek reveal" data-i18n="projects.intro">
+          没事喜欢随便做点什么东西，觉得还可以的话就会开源出来，暂时没有商业化打算。
+        </p>
+      </header>
+
+      <ol class="work-ledger">
+        <!-- 01 Mlle Noir -->
+        <li class="ledger-row reveal">
+          <span class="lr-no">01</span>
+          <div class="lr-head">
+            <h3><a href="https://mllenoir.com" target="_blank" rel="noreferrer" data-i18n="projects.1.title">Mlle Noir · 艾莉诺尔</a></h3>
+            <span class="lr-cat">FLAGSHIP · DIGITAL LIFE</span>
+          </div>
+          <p class="lr-desc" data-i18n="projects.1.desc">
+            住在巴黎暮色里的定制化数字生命，围绕单一 SQLite 状态主脑与锁定 Europe/Paris 时区，拥有连续日常与公开名片页。
+          </p>
+          <div class="lr-stack">Python · AstrBot · SQLite SSOT</div>
+          <div class="lr-links">
+            <a class="u-link" href="https://mllenoir.com" target="_blank" rel="noreferrer"><span>mllenoir.com</span><i aria-hidden="true">↗</i></a>
+            <a class="u-link is-sub" href="https://mllenoir.lyraster.com" target="_blank" rel="noreferrer" data-i18n="projects.1.notes">手记 · mllenoir.lyraster.com ↗</a>
+          </div>
+        </li>
+
+        <!-- 02 InFalsusPerfPatch (Featured Community Runtime Patch) -->
+        <li class="ledger-row is-highlight reveal">
+          <span class="lr-no">02</span>
+          <div class="lr-head">
+            <h3><a href="https://github.com/Nanagokyuu/InFalsusPerfPatch" target="_blank" rel="noreferrer" data-i18n="projects.2.title">InFalsusPerfPatch</a></h3>
+            <span class="lr-cat">RUNTIME PATCH · REVERSE ENGINEERING</span>
+          </div>
+          <p class="lr-desc" data-i18n="projects.2.desc">
+            《In Falsus》（Unity 6000 / IL2CPP）纯原生 C++ 运行时性能补丁，支持独立 hid.dll 代理与 BepInEx 6 / Thunderstore 插件；基于 GameAssembly.dll 反汇编无损修复鼠标掉帧、音频线程与 RenderTexture 泄漏、魔王曲 CG/特效卡顿及高采样率 ASIO 问题，100% 保持原版音游判定。
+          </p>
+          <div class="lr-stack">C++ · IL2CPP · MinHook · BepInEx 6 · MIT</div>
+          <div class="lr-links">
+            <a class="u-link" href="https://github.com/Nanagokyuu/InFalsusPerfPatch" target="_blank" rel="noreferrer" data-i18n="projects.2.l1">GitHub 源码 ↗</a>
+            <a class="u-link is-sub" href="https://github.com/Nanagokyuu/InFalsusPerfPatch/releases/latest" target="_blank" rel="noreferrer"><span>Releases</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </li>
+
+        <!-- 03 AstrBot Suite -->
+        <li class="ledger-row reveal">
+          <span class="lr-no">03</span>
+          <div class="lr-head">
+            <h3><a href="https://github.com/orgs/lyraster/repositories?q=astrbot_plugin" target="_blank" rel="noreferrer" data-i18n="projects.3.title">AstrBot 拟人对话插件套件</a></h3>
+            <span class="lr-cat">OPEN SOURCE SUITE</span>
+          </div>
+          <p class="lr-desc" data-i18n="projects.3.desc">
+            从实战沉淀的通用开源三件套：防插话合并（BubbleFlow）、同源抖动主动对话（Natural Proactive）与有界自演化自动回滚（EvolveGate）。
+          </p>
+          <div class="lr-stack">Python · AstrBot Star · Versioned APIs</div>
+          <div class="lr-links">
+            <a class="u-link" href="https://github.com/lyraster/astrbot_plugin_bubble_flow" target="_blank" rel="noreferrer"><span>BubbleFlow</span><i aria-hidden="true">↗</i></a>
+            <a class="u-link is-sub" href="https://github.com/lyraster/astrbot_plugin_natural_proactive" target="_blank" rel="noreferrer"><span>Natural Proactive</span><i aria-hidden="true">↗</i></a>
+            <a class="u-link is-sub" href="https://github.com/lyraster/astrbot_plugin_evolve_gate" target="_blank" rel="noreferrer"><span>EvolveGate</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </li>
+
+        <!-- 04 Minesweeper -->
+        <li class="ledger-row reveal">
+          <span class="lr-no">04</span>
+          <div class="lr-head">
+            <h3><a href="https://apps.apple.com/cn/app/%E6%89%AB%E9%9B%B726/id6757836780" target="_blank" rel="noreferrer" data-i18n="projects.4.title">Minesweeper · 扫雷</a></h3>
+            <span class="lr-cat">APP STORE · iOS &amp; macOS</span>
+          </div>
+          <p class="lr-desc" data-i18n="projects.4.desc">
+            SwiftUI + Rust 核心（UniFFI）双端原生无猜扫雷，提供 iOS/iPadOS 与独立 macOS AppKit 前端，支持种子复现与全步骤回放。
+          </p>
+          <div class="lr-stack">Rust Core · SwiftUI / AppKit · UniFFI · GPLv3</div>
+          <div class="lr-links">
+            <a class="u-link" href="https://apps.apple.com/cn/app/%E6%89%AB%E9%9B%B726/id6757836780" target="_blank" rel="noreferrer"><span>App Store</span><i aria-hidden="true">↗</i></a>
+            <a class="u-link is-sub" href="https://github.com/lyraster/Minesweeper" target="_blank" rel="noreferrer" data-i18n="projects.4.l2">GitHub 源码 ↗</a>
+          </div>
+        </li>
+
+        <!-- 05 macOS Regedit -->
+        <li class="ledger-row reveal">
+          <span class="lr-no">05</span>
+          <div class="lr-head">
+            <h3><a href="https://github.com/Nanagokyuu/regedit" target="_blank" rel="noreferrer">macOS Regedit</a></h3>
+            <span class="lr-cat">MACOS PORT · SYSTEMS</span>
+          </div>
+          <p class="lr-desc" data-i18n="projects.5.desc">
+            以 C + Objective-C + GTK3（原生 Quartz）移植的 macOS 注册表风格配置浏览器，将 /etc 与 plist 映射为经典树形视图。
+          </p>
+          <div class="lr-stack">C / Objective-C · GTK3 Quartz · GPLv3</div>
+          <div class="lr-links">
+            <a class="u-link" href="https://github.com/Nanagokyuu/regedit" target="_blank" rel="noreferrer" data-i18n="projects.5.l1">GitHub 源码 ↗</a>
+          </div>
+        </li>
+
+        <!-- 06 In Orbit -->
+        <li class="ledger-row is-placeholder reveal">
+          <span class="lr-no">06</span>
+          <div class="lr-head">
+            <h3><a href="https://github.com/Nanagokyuu" target="_blank" rel="noreferrer">Keep exploring.</a></h3>
+            <span class="lr-cat">IN ORBIT · ◆</span>
+          </div>
+          <p class="lr-desc" data-i18n="projects.6.desc">
+            下一个有趣的想法正在轨道上成形，更多开源折腾与实验仓库见 GitHub。
+          </p>
+          <div class="lr-stack">Stay Curious · Keep Making</div>
+          <div class="lr-links">
+            <a class="u-link is-sub" href="https://github.com/Nanagokyuu" target="_blank" rel="noreferrer"><span>GitHub</span><i aria-hidden="true">↗</i></a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- IV / STAY IN ORBIT (Open Architectural Hairline Connect Rows) -->
+    <section class="section shell connect-section" id="connect">
+      <div class="connect-spread">
+        <div class="connect-lead">
+          <p class="sec-num connect-num">IV</p>
+          <div class="connect-copy">
+            <p class="section-index reveal">04 · STAY IN ORBIT</p>
+            <h2 class="sec-h2 reveal">
+              <span data-i18n="connect.prefix">发现</span><em data-i18n="connect.em">我</em><span data-i18n="connect.suffix">的行踪</span>
+            </h2>
+            <p class="connect-desc reveal" data-i18n="connect.note">
+              平时主要在 GitHub、B 站和 X 上出没，有想聊的或者单纯打个招呼，直接发邮件就行。
+            </p>
+          </div>
+        </div>
+
+        <div class="connect-rows reveal">
+          <a class="connect-row" href="https://space.bilibili.com/488196059" target="_blank" rel="noreferrer">
+            <span class="cr-k">VIDEO</span>
+            <strong class="cr-v">Bilibili</strong>
+            <span class="cr-sub">space.bilibili.com/488196059</span>
+            <i class="cr-arr" aria-hidden="true">↗</i>
+          </a>
+          <a class="connect-row" href="https://x.com/nanagokyuu" target="_blank" rel="noreferrer">
+            <span class="cr-k">FEED</span>
+            <strong class="cr-v">𝕏 / nanagokyuu</strong>
+            <span class="cr-sub">x.com/nanagokyuu</span>
+            <i class="cr-arr" aria-hidden="true">↗</i>
+          </a>
+          <a class="connect-row" href="mailto:wangyifengsw@gmail.com">
+            <span class="cr-k">MAIL</span>
+            <strong class="cr-v">Email</strong>
+            <span class="cr-sub">wangyifengsw@gmail.com</span>
+            <i class="cr-arr" aria-hidden="true">↗</i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <p>© 2026 Nanagokyuu<br>花咲紫苑 · Hanasaki Shion</p>
+      <p>made with curiosity &amp; lavender light<br>code · music · game</p>
+      <p>
+        <span data-i18n="footer.studio_prefix">工作室 · </span><a class="u-link" href="https://lyraster.com/" target="_blank" rel="noreferrer"><span>Lyraster</span><i aria-hidden="true">↗</i></a>
+      </p>
+      <p class="footer-top-col">
+        <a class="u-link" href="#top" data-i18n="footer.top">回到顶部 ↑</a>
+      </p>
+    </div>
+    <p class="footer-colophon" aria-hidden="true">Nanagokyuu</p>
+  </footer>
+
+  <script type="module" src="script.js?v=20261212-62edbd"></script>
+</body>
+</html>
