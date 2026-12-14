@@ -1,4 +1,4 @@
-import { createI18n } from './i18n.js?v=20261212-5c25ba';
+import { createI18n } from './i18n.js?v=20261215-564c6a';
 
 const root = document.documentElement;
 const themeToggle = document.getElementById('theme-toggle');

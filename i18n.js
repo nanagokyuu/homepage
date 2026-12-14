@@ -230,6 +230,14 @@ export function createI18n({ onChange } = {}) {
   const root = document.documentElement;
   let current = detectInitialLang();
 
+  const hasKey = (key, lang = current) => {
+    const pack = DICT[lang] || DICT.en;
+    return (
+      Object.prototype.hasOwnProperty.call(pack, key) ||
+      Object.prototype.hasOwnProperty.call(DICT.zh, key)
+    );
+  };
+
   const t = (key, lang = current) => {
     const pack = DICT[lang] || DICT.en;
     return pack[key] ?? DICT.zh[key] ?? '';
@@ -246,15 +254,17 @@ export function createI18n({ onChange } = {}) {
     document.title = t('meta.title', lang);
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', t('meta.desc', lang));
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', t('meta.desc', lang));
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const val = t(el.dataset.i18n, lang);
-      if (val !== '') el.textContent = val;
+      const key = el.dataset.i18n;
+      if (hasKey(key, lang)) el.textContent = t(key, lang);
     });
 
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const val = t(el.dataset.i18nHtml, lang);
-      if (val !== '') el.innerHTML = val;
+      const key = el.dataset.i18nHtml;
+      if (hasKey(key, lang)) el.innerHTML = t(key, lang);
     });
 
     document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
@@ -323,7 +333,16 @@ export function createI18n({ onChange } = {}) {
     });
   }
 
-  apply(current, { persist: false });
+  // Persist URL-provided ?lang= so cross-subdomain navigation remembers it
+  const hasUrlLang = (() => {
+    try {
+      return Boolean(normalizeLang(new URLSearchParams(location.search).get('lang')));
+    } catch {
+      return false;
+    }
+  })();
+
+  apply(current, { persist: hasUrlLang });
 
   return {
     getLang: () => current,
